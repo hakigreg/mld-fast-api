@@ -6,23 +6,26 @@ The request travels through Uvicorn (the HTTP server), FastAPI (routing and para
 
 ## Prerequisites and setup
 
-Use Python 3.13 (verified with 3.13.5), a terminal, and `curl`. A browser is optional. The user installed FastAPI, Uvicorn, and HTTPX into `.venv`; Pydantic and the other supporting packages came with those dependencies. No additional installation is needed in that environment.
+Install Git, Python 3.13 (verified with 3.13.5), and `curl`. The commands below use a Bash-compatible shell on macOS or Linux. Internet access is needed to clone the repository and download dependencies; a browser is optional for exploring the API documentation.
 
-From the project directory:
+Clone the repository and enter its directory:
 
 ```bash
-cd /Users/greg/code/personal/mld_fast_api
+git clone https://github.com/hakigreg/mld-fast-api.git
+cd mld-fast-api
+```
+
+Create a virtual environment with Python 3.13, install the dependencies, and check their compatibility:
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
 ```
 
-For a **fresh environment only**, the learner can run:
+Run all subsequent Python commands from this project directory. They use the virtual environment's interpreter explicitly, so activation is not required. If you already cloned the repository, enter your existing checkout and start with environment setup.
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
-
-`requirements.txt` records all installed package versions from the working environment, including FastAPI 0.165.0, Uvicorn 0.55.0, Pydantic 2.14.4, and HTTPX 0.29.0. It is a version snapshot, not a cross-platform or hash-verified lock. Reinstalling it into a fresh environment was not part of verification. No dependency installation was performed by the agent.
+`requirements.txt` pins the application and test dependencies, including FastAPI, Uvicorn, Pydantic, and HTTPX. It is a snapshot of the verified macOS environment, not a cross-platform or hash-verified lock. A complete fresh installation has not been verified; see the [verification record](VERIFICATION.md) for observed results and limitations.
 
 ## Run
 
@@ -79,6 +82,8 @@ The machine-readable contract is at [OpenAPI JSON](http://127.0.0.1:8000/openapi
 These are length constraints, not linguistic validation: whitespace-only strings are accepted, and extra body fields are ignored under Pydantic's default behavior. No authentication or persistence is implemented.
 
 ## Verify and stop
+
+In terminal 2, from the project directory:
 
 ```bash
 .venv/bin/python -m unittest -v
